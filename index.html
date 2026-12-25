@@ -85,6 +85,7 @@ nav a {
 
 nav a:hover {
     color: var(--green);
+   
 }
 
 .call-nav {
@@ -460,7 +461,9 @@ footer a {
 
  
 
-@media(max-width: 850px) {
+
+/* TABLETS */
+@media (max-width: 850px) {
 
     .menu-toggle {
         display: block;
@@ -492,13 +495,91 @@ footer a {
         text-align: center;
     }
 
-    .service-grid,
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .about-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* TELEFONOS */
+@media (max-width: 550px) {
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 8vw, 39px);
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .service-grid,
+    .hours-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-grid img {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .foodgo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    section {
+        padding: 55px 18px;
+    }
+
+    .contact h2 {
+        font-size: 30px;
+    }
+
+    .about-text h2 {
+        font-size: 29px;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+    .whatsapp {
+        width: 50px;
+        height: 50px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* TELEFONOS MUY PEQUENOS */
+@media (max-width: 350px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
     }
 }
 
@@ -943,7 +1024,7 @@ document.getElementById('year').textContent =
     new Date().getFullYear();
 
 </script>
-<script src="gallery.js"></script>
+ 
 <script src="javascript.js"></script>
 </body>
 </html>
